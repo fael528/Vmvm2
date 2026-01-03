@@ -1,0 +1,28 @@
+name: Ubuntu com Interface Gráfica (porta padrão 3389)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ubuntu-gui:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Atualizar pacotes e instalar XFCE + xRDP
+      run: |
+        sudo apt update -y
+        sudo apt install -y xfce4 xfce4-goodies xrdp
+        sudo systemctl enable xrdp
+        sudo adduser github --disabled-password --gecos ""
+        echo 'github:joyzonetech' | sudo chpasswd
+        sudo usermod -aG sudo github
+        sudo systemctl restart xrdp
+        echo "Interface pronta!"
+
+    - name: Mostrar IP público e instruções
+      run: |
+        echo "IP público:"
+        curl ifconfig.me
+        echo "Use o app de Acesso Remoto (Remote Desktop)"
+        echo "Usuário: github"
+        echo "Senha: joyzonetech"
